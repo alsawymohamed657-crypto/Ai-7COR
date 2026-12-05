@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 7COR Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#f5f5fa;
+ font-family:Arial,Tahoma,sans-serif;
+}
+header{
+ padding:20px;background:#111522;
+ border-bottom:1px solid #292e40;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+.tag{font-size:12px;color:#aaa;margin-top:5px}
+main{max-width:1050px;margin:auto;padding:22px}
+h2{font-size:23px;margin-bottom:8px}
+.subtitle{color:#999;font-size:14px;line-height:1.8}
+.card{
+ background:#131827;border:1px solid #292f43;
+ border-radius:15px;padding:20px;margin-top:20px
+}
+label{display:block;margin:17px 0 9px;font-size:14px}
+textarea,select,input{
+ width:100%;padding:14px;border-radius:10px;
+ background:#0b1020;color:white;
+ border:1px solid #343b52;font-size:15px;
+ outline:none
+}
+textarea{min-height:125px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:13px 19px;
+ background:#7955e9;color:white;font-weight:bold;
+ font-size:15px;cursor:pointer
+}
+button:hover{opacity:.85}
+.secondary{background:#252c40}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result{
+ background:#0b1020;border:1px solid #343b52;
+ padding:16px;border-radius:10px;margin-top:12px;
+ line-height:1.9;color:#ddd
+}
+.scene{
+ padding:14px;margin-top:12px;
+ border:1px solid #353b51;border-radius:10px;
+ background:#101626
+}
+.scene h3{color:#a78bfa;font-size:16px}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+.status{color:#a78bfa;font-size:13px}
+@media(max-width:600px){
+ main{padding:14px}
+ .grid{grid-template-columns:1fr}
+ header{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">AI <span>7COR</span></div>
+  <div class="tag">استوديو صناعة الفيديو بالذكاء الاصطناعي</div>
+ </div>
+ <div class="status">● النسخة التجريبية الأولى</div>
+</header>
+
+<main>
+ <h2>مرحباً بك في AI 7COR 👋</h2>
+ <p class="subtitle">
+ اصنع قصتك، جهز مشاهدك، وابدأ رحلتك في صناعة الفيديو.
+ </p>
+
+ <section class="card">
+  <h2>🎬 إنشاء مشروع جديد</h2>
+  <p class="subtitle">اكتب فكرة الفيديو الذي تريد إنشاءه.</p>
+
+  <label>اسم المشروع</label>
+  <input id="projectName" placeholder="مثلاً: مغامرة آدم ولومي">
+
+  <label>فكرة الفيديو</label>
+  <textarea id="idea" placeholder="اكتب قصتك هنا..."></textarea>
+
+  <div class="grid">
+   <div>
+    <label>نوع الفيديو</label>
+    <select id="style">
+     <option>كرتون ثلاثي الأبعاد</option>
+     <option>أنمي</option>
+     <option>واقعي سينمائي</option>
+     <option>قصص درامية</option>
+    </select>
+   </div>
+   <div>
+    <label>مقاس الفيديو</label>
+    <select id="format">
+     <option>9:16 - فيديوهات قصيرة</option>
+     <option>16:9 - يوتيوب</option>
+     <option>1:1 - مربع</option>
+    </select>
+   </div>
+  </div>
+
+  <label>مدة الفيديو</label>
+  <select id="duration">
+   <option>15 ثانية</option>
+   <option>30 ثانية</option>
+   <option>60 ثانية</option>
+  </select>
+
+  <div class="actions">
+   <button onclick="createScenes()">✨ تجهيز المشاهد</button>
+   <button class="secondary" onclick="clearAll()">مسح البيانات</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>🎞️ مشاهد المشروع</h2>
+  <p class="subtitle">ستظهر هنا المشاهد التي جهزتها.</p>
+  <div id="output" class="result">
+   لم يتم إنشاء أي مشاهد بعد.
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>📁 مشاريعي</h2>
+  <p class="subtitle">احفظ أسماء أفكارك للرجوع إليها.</p>
+  <div id="projects" class="result">لا توجد مشاريع محفوظة بعد.</div>
+ </section>
+
+</main>
+
+<footer>
+ AI 7COR STUDIO © 2026
+</footer>
+
+<script>
+function createScenes(){
+ const idea=document.getElementById('idea').value.trim();
+ const name=document.getElementById('projectName').value.trim();
+ const style=document.getElementById('style').value;
+ const format=document.getElementById('format').value;
+ const duration=document.getElementById('duration').value;
+
+ if(!idea){
+  alert('من فضلك اكتب فكرة الفيديو أولاً');
+  return;
+ }
+
+ const scenes=[
+  ['المشهد الأول','بداية القصة والتعريف بالشخصية والمكان.'],
+  ['المشهد الثاني','تبدأ الأحداث ويظهر التحدي الرئيسي.'],
+  ['المشهد الثالث','تتصاعد الأحداث وتحدث المفاجأة.'],
+  ['المشهد الرابع','نهاية القصة وظهور النتيجة.']
+ ];
+
+ let html='<h3>مشروع: '+escapeHTML(name||'مشروع جديد')+'</h3>';
+ html+='<p>الأسلوب: '+escapeHTML(style)+'</p>';
+ html+='<p>المقاس: '+escapeHTML(format)+'</p>';
+ html+='<p>المدة: '+escapeHTML(duration)+'</p>';
+ html+='<p><b>الفكرة:</b> '+escapeHTML(idea)+'</p>';
+
+ scenes.forEach((s,i)=>{
+  html+='<div class="scene"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
+ });
+
+ document.getElementById('output').innerHTML=html;
+
+ const saved=JSON.parse(localStorage.getItem('7corProjects')||'[]');
+ saved.push({name:name||'مشروع جديد',idea:idea});
+ localStorage.setItem('7corProjects',JSON.stringify(saved));
+ showProjects();
+}
+
+function showProjects(){
+ const saved=JSON.parse(localStorage.getItem('7corProjects')||'[]');
+ document.getElementById('projects').innerHTML=
+ saved.length?saved.map(p=>'<div class="scene"><b>'+escapeHTML(p.name)+'</b><p>'+escapeHTML(p.idea)+'</p></div>').join(''):'لا توجد مشاريع محفوظة بعد.';
+}
+
+function clearAll(){
+ document.getElementById('projectName').value='';
+ document.getElementById('idea').value='';
+ document.getElementById('output').innerHTML='لم يتم إنشاء أي مشاهد بعد.';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+showProjects();
+</script>
+</body>
+</html>
